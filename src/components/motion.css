@@ -14,8 +14,8 @@
 .service-small-card, .service-process li { transition: translate .3s ease, box-shadow .3s ease, border-color .3s ease; }
 .project-gallery-image, .service-photo-card { transition: box-shadow .3s ease; }
 .news-list a, .news-table td, .news-tabs button, .service-tabs button, .news-pagination a { transition: color .2s ease, background-color .2s ease; }
-.project-dots button { transition: background-color .25s ease, transform .25s ease; }
-.project-dots button.active { transform: scale(1.12); }
+.project-dots button::before { transition: background-color .25s ease, transform .25s ease; }
+.project-dots button[aria-pressed='true']::before { transform: scale(1.12); }
 .detail-slide-image img { animation: slide-image-enter .55s ease-out both; }
 .detail-slide-title { animation: caption-enter .35s ease-out; }
 .notice-dialog[open] { animation: dialog-enter .25s cubic-bezier(.22, 1, .36, 1); }

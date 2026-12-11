@@ -1,59 +1,85 @@
-import { siteUrl } from '../utils/site-url.js'
+import { useState } from 'react'
 import Hero from '../components/hero.jsx'
 import Footer from '../components/footer.jsx'
+import { featuredProjects, getProjectGroup, governmentProjects, projectGroups, projectGroupSearch, projects } from '../data/projects.js'
+import { projectImageUrl } from '../utils/project-image.js'
+import { siteUrl } from '../utils/site-url.js'
 import './project.css'
 
-// 카드별 image 경로를 실제 프로젝트 이미지로 교체하세요.
-const placeholderImage = 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=85'
-const projects = [
-  {
-    id: 'powerbank', category: '모바일·웹 관제', title: '파워뱅크 통합관리시스템',
-    image: placeholderImage,
-    description: '배터리 상태 모니터링과 진단, 이력 관리를 통해 파워뱅크 운영을 지원합니다. 상세 프로젝트 자료는 준비 중입니다.',
-  },
-  {
-    id: 'battery-diagnosis', category: '배터리 진단', title: '배터리 성능진단 시스템',
-    image: placeholderImage,
-    description: '배터리의 충전 및 방전 데이터를 바탕으로 잔존 성능을 평가합니다. 상세 프로젝트 자료는 준비 중입니다.',
-  },
-  // 시안의 하단 두 카드는 실제 제목과 상세 자료가 준비되면 교체합니다.
-  { id: 'result-1', category: '전체 보기 →', title: '결과 확인', image: placeholderImage, description: '프로젝트 결과 자료가 준비 중입니다.' },
-  { id: 'result-2', category: '전체 보기 →', title: '결과 확인', image: placeholderImage, description: '프로젝트 결과 자료가 준비 중입니다.' },
-]
+function ProjectCard({ project, groupId }) {
+  const cover = project.slides[0]
+  const photo = projectImageUrl(cover.file)
+  const [metric, feature] = project.tile
+
+  return <article className="project-gallery-card">
+    <a href={siteUrl(`/project/${project.id}${projectGroupSearch(groupId)}`)}>
+      <div className="project-gallery-image">
+        {photo && <img className={cover.contain ? 'contain' : undefined} src={photo} alt="" loading="lazy" />}
+        {project.featured && groupId !== 'featured' && <span className="project-featured-badge">대표</span>}
+        <span className="project-card-english" lang="en">{project.englishTitle}</span>
+        <div className="project-card-highlight"><strong>{metric}</strong><span>{feature}</span></div>
+      </div>
+      <p className="project-gallery-category">{getProjectGroup(project.groupId).category}</p>
+      <h3>{project.title}</h3>
+      <p className="project-card-meta">{project.client} · {project.period}</p>
+    </a>
+  </article>
+}
+
+function GovernmentProjects({ showHeading }) {
+  const group = getProjectGroup('government')
+  return <section className="project-government" aria-label={group.name}>
+    {showHeading && <><h3>{group.name}</h3><p>{group.intro}</p></>}
+    <div className="project-table-scroll" role="region" aria-label="지원과제 수행 내역" tabIndex={0}>
+      <table>
+        <thead><tr>{['기간', '과제', '주관·지원', '주요 내용'].map(label => <th scope="col" key={label}>{label}</th>)}</tr></thead>
+        <tbody>{governmentProjects.map(([period, title, organization, description, ongoing]) => <tr key={title}>
+          <td>{period}</td><th scope="row">{title}{ongoing && <span className="project-ongoing">진행 중</span>}</th>
+          <td>{organization}</td><td>{description}</td>
+        </tr>)}</tbody>
+      </table>
+    </div>
+  </section>
+}
 
 export default function ProjectPage() {
+  const [group, setGroup] = useState(() => getProjectGroup(new URLSearchParams(window.location.search).get('group')))
+  const featured = group.id === 'featured'
+  const visibleProjects = featured ? featuredProjects : projects.filter(project => project.groupId === group.id)
 
-  return (
-    <>
-      <Hero
-        eyebrow="GREENBASE / PROJECT"
-        title={<>POWERING A<br />SUSTAINABLE<br />FUTURE</>}
-        description="다양한 프로젝트를 통해 비전에 한 발 더 가까이 가고 있습니다"
-      />
+  function selectGroup(nextGroup) {
+    window.history.replaceState(window.history.state, '', siteUrl(`/project${projectGroupSearch(nextGroup.id)}${location.hash}`))
+    setGroup(nextGroup)
+  }
 
-      <main id="main-content">
-        <section className="project-list-section" id="project-list" aria-labelledby="project-list-title">
-          <div className="container">
-            <p className="eyebrow">PROJECT</p>
-            <h2 id="project-list-title">그린베이스 프로젝트</h2>
-            <div className="project-gallery">
-              {projects.map(project => (
-                <article className="project-gallery-card" key={project.id}>
-                  <a href={siteUrl(`/project/${project.id}`)}>
-                    <div className="project-gallery-image">
-                      <img src={project.image} alt="" loading="lazy" />
-                    </div>
-                    <p className="project-gallery-category">{project.category}</p>
-                    <h3>{project.title}</h3>
-                  </a>
-                </article>
-              ))}
-            </div>
+  return <>
+    <Hero
+      eyebrow="GREENBASE / PROJECT"
+      title={<>POWERING A<br />SUSTAINABLE<br />FUTURE</>}
+      description="다양한 프로젝트를 통해 비전에 한 발 더 가까이 가고 있습니다"
+    />
+    <main id="main-content">
+      <section className="project-list-section" id="project-list" aria-labelledby="project-list-title">
+        <div className="container">
+          <p className="eyebrow">PROJECT</p>
+          <h2 id="project-list-title">그린베이스 프로젝트</h2>
+          <div className="project-group-buttons" role="group" aria-label="프로젝트 분야">
+            {projectGroups.map(item => <button key={item.id} type="button" aria-pressed={group.id === item.id}
+              aria-controls="project-group-content" onClick={() => selectGroup(item)}>{item.name}</button>)}
           </div>
-        </section>
-      </main>
-
-      <Footer />
-    </>
-  )
+          <div id="project-group-content">
+            <p className="project-group-intro" aria-live="polite">{group.intro}</p>
+            {group.keywords.length > 0 && <ul className="project-keywords" aria-label="분야 키워드">
+              {group.keywords.map(keyword => <li key={keyword}>{keyword}</li>)}
+            </ul>}
+            {visibleProjects.length > 0 && <div className="project-gallery">
+              {visibleProjects.map(project => <ProjectCard key={project.id} project={project} groupId={group.id} />)}
+            </div>}
+            {(featured || group.id === 'government') && <GovernmentProjects showHeading={featured} />}
+          </div>
+        </div>
+      </section>
+    </main>
+    <Footer />
+  </>
 }

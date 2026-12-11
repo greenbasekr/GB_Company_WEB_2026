@@ -28,74 +28,59 @@
 .service-small-card { border: 1px solid #26372f; background: #0d2118; border-radius: 11px; padding: 16px; min-height: 120px; }
 .service-icon { display: block; background: #dedede; width: 30px; height: 30px; border-radius: 50%; margin-bottom: 12px; }
 .projects-section { padding: 95px 0 105px; min-height: 700px; overflow: hidden; }
-.project-layout { display: grid; grid-template-columns: 35% 65%; align-items: center; margin-top: 68px; }
-.project-layout > * { min-width: 0; }
-.project-copy { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; padding: 7px 0 17px; }
-.project-count { color: #008044; font-weight: 700; font-size: 19px; }
-.project-copy h3 { font-size: 27px; font-weight: 500; letter-spacing: -1px; margin-top: 6px; }
-.project-description { color: #666; margin-top: 20px; line-height: 1.35; font-size: 18px; }
-.project-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 12px; }
-.project-tags span { font-size: 13px; font-weight: 700; padding: 3px 13px; background: #008044; color: white; border-radius: 20px; }
-.project-actions { margin-top: 65px; }
-.project-dots { display: flex; gap: 10px; margin-top: 16px; }
-.project-dots button { padding: 0; border: 1px solid #008044; width: 15px; height: 15px; background: #fff; border-radius: 50%; }
-.project-dots button.active { background: #008044; }
-.device-composition { position: relative; width: 100%; aspect-ratio: 1.8; align-self: center; font-family: Arial, 'Pretendard', sans-serif; }
-.laptop { position: absolute; width: 89%; left: 0; top: 0; height: 91%; }
-.laptop-screen { height: 95%; margin: 0 7%; padding: 14px 10px 12px; border: 3px solid #555; border-radius: 19px 19px 5px 5px; background: #0c0e10; box-shadow: 0 1px 3px #888; color: #e3e9eb; }
-.dashboard-header { height: 13%; display: flex; align-items: center; gap: 12px; background: #0e1c25; padding: 5px; font-size: 7px; white-space: nowrap; }
-.dashboard-brand { color: #00e66a; font-weight: 700; font-size: 10px; }
-.dashboard-time { margin-left: auto; font-size: 5px; color: #bac8d0; }
-.dashboard-body { display: flex; height: 87%; background: linear-gradient(120deg, #142733, #081720); }
-.dashboard-sidebar { width: 23%; padding: 14px 5px; display: flex; flex-direction: column; gap: 14px; font-size: 6px; }
-.dashboard-sidebar span { white-space: nowrap; }
-.dashboard-sidebar .selected { border: 1px solid #00785f; border-radius: 12px; padding: 5px 2px; color: #00d58d; margin-top: -5px; }
-.dashboard-content { flex: 1; min-width: 0; padding: 3px 5px 10px; }
-.dashboard-content h4 { font-size: 8px; margin: 9px 0 7px; }
-.battery-panels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
-.battery-panel { background: #142630; border: 1px solid #223744; border-radius: 7px; padding: 9px 5px; font-size: 5px; text-align: center; }
-.battery-panel > strong { font-size: 6px; }
-.battery-panel > small { display: block; color: #00e36c; margin: 6px 0; font-size: 5px; }
-.charge-ring { aspect-ratio: 1; background: conic-gradient(#00dc64 var(--charge, 80.5%), #264252 0); border-radius: 50%; padding: 5px; margin: 7px 0 12px; }
-.charge-ring > div { background: #10232e; border-radius: 50%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-.charge-ring b { font-size: clamp(10px, 1.2vw, 18px); }
-.charge-ring span { font-size: 5px; margin-top: 3px; }
-.battery-panel p { display: flex; justify-content: space-between; margin-top: 9px; font-size: 5px; }
-.battery-panel p b { font-weight: 400; }
-.battery-status { height: 4px; margin-top: 6px; background: #00d764; border-radius: 5px; }
-.laptop-base { position: absolute; height: 16px; left: -2%; right: -2%; bottom: 1%; background: linear-gradient(#c6c9ca, #4e5053 50%, #121314 65%, #aaa); border-radius: 0 0 45% 45%; box-shadow: 0 12px 12px #0002; }
-.laptop-base::after { content: ''; position: absolute; width: 19%; height: 5px; top: 0; left: 40.5%; border-radius: 0 0 10px 10px; background: #646567; }
-.phone { position: absolute; bottom: 2%; right: 0; width: 21%; height: 75%; padding: 7px 7px 5px; border: 3px solid #676767; border-radius: 23px; background: #101717; color: white; box-shadow: 2px 6px 6px #0003; font-size: 5px; }
-.phone-camera { position: absolute; top: 3px; left: 35%; width: 30%; height: 5px; background: #000; border-radius: 7px; }
-.phone-top { display: flex; justify-content: space-between; font-size: 4px; margin-bottom: 9px; }
-.phone > small { display: block; color: #00db69; text-align: right; font-size: 4px; margin-top: 4px; }
-.phone .charge-ring { background: conic-gradient(#00c6fa 80.5%, #14384f 0); padding: 4px; margin: 8px auto; width: 70%; }
-.phone .charge-ring > div { background: #008bc3; }
-.phone .charge-ring b { font-size: 12px; }
-.phone-status { display: block; color: #00dd68; text-align: center; font-size: 6px; }
-.phone-metrics { margin-top: 9px; }
-.phone-metrics p { display: flex; justify-content: space-between; margin: 6px 0; font-size: 4px; }
-.phone-state { display: flex; justify-content: space-between; margin-top: 10px; }
-.phone-state span { color: #00e269; }
-.phone-nav { margin-top: 12px; padding-top: 7px; border-top: 1px solid #263c36; text-align: center; color: #00df78; font-size: 10px; }
+.home-project-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; }
+.home-project-heading .text-link { font-size: 16px; }
+.project-layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 3fr); gap: clamp(24px, 4vw, 64px); align-items: center; margin-top: 48px; }
+.project-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-self: stretch;
+  gap: 24px;
+  min-width: 0;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.project-story-titles,
+.project-story-details { display: grid; grid-template-columns: minmax(0, 1fr); overflow: clip; }
+.project-story-titles { padding-bottom: 8px; --project-entry-offset: calc(100% + 8px); }
+.project-story-details { padding-top: 8px; --project-entry-offset: calc(-100% - 8px); }
+/* 겹친 패널이 가장 긴 문구의 줄 수만큼 각 행의 높이를 확보합니다. */
+.project-story-panel { grid-area: 1 / 1 / span 2; display: grid; grid-template-rows: subgrid; }
+.project-story-panel[aria-hidden="true"] { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .project-copy.is-visible .project-story-titles [aria-hidden="false"] h3,
+  .project-copy.is-visible .project-story-details .project-story-panel[aria-hidden="false"] {
+    animation: project-story-reveal .55s cubic-bezier(.22, 1, .36, 1) backwards;
+  }
+}
+@keyframes project-story-reveal {
+  from { transform: translateY(var(--project-entry-offset)); }
+  to { transform: translateY(0); }
+}
+.project-count { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; color: #008044; font-weight: 700; font-size: 18px; font-variant-numeric: tabular-nums; }
+.project-count span { border-left: 1px solid #cad8cf; padding-left: 12px; font-size: 14px; font-weight: 500; }
+.project-copy h3 { align-self: end; margin-top: 12px; font-size: clamp(23px, 2.1vw, 32px); font-weight: 700; letter-spacing: -.04em; line-height: 1.35; }
+.project-description { color: #525e57; line-height: 1.6; font-size: 18px; }
+.home-project-meta { margin-top: 12px; color: #636d67; font-size: 14px; line-height: 1.6; }
+.project-actions { padding-bottom: 5%; }
+.project-dots { display: flex; flex-wrap: wrap; margin-top: 12px; }
+.project-dots button { display: grid; place-items: center; width: 26px; height: 28px; padding: 0; border: 0; background: transparent; }
+.project-dots button::before { content: ''; width: 11px; height: 11px; border: 1px solid #008044; border-radius: 50%; }
+.project-dots button[aria-pressed="true"]::before { background: #008044; }
+.home-project-figure { min-width: 0; margin: 0; overflow: hidden; border-radius: 12px; background: #f1f5f2; }
+.home-project-figure img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.home-project-figure img.contain { object-fit: contain; }
+.home-project-figure figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 14px 20px; color: #375443; line-height: 1.4; }
+.home-project-figure figcaption strong { color: #076d40; font-size: 21px; }
+.home-project-figure figcaption span { font-size: 15px; }
 @media (min-width: 1440px) {
   .service-photo-card { height: 360px; }
-  .dashboard-header { font-size: 9px; }
-  .battery-panel > strong { font-size: 8px; }
-  .battery-panel p, .dashboard-sidebar { font-size: 7px; }
 }
 @media (max-width: 900px) {
   .news-layout { grid-template-columns: 1fr 1.65fr; gap: 25px; }
   .news-list a { padding-inline: 12px; grid-template-columns: 70px 1fr 60px 20px; }
-  .project-layout { grid-template-columns: 36% 64%; }
-  .project-copy h3 { font-size: 23px; }
-  .project-tags span { padding-inline: 8px; font-size: 12px; }
-  .project-actions { margin-top: 36px; }
   .project-description { font-size: 16px; }
-  .dashboard-time { display: none; }
-  .phone { border-radius: 17px; padding: 6px 5px; }
-  .phone-metrics p { margin-block: 4px; }
-  .phone-nav { margin-top: 6px; padding-top: 4px; }
 }
 @media (max-width: 640px) {
   .news-section { padding: 75px 0; }
@@ -110,29 +95,8 @@
   .service-small-card { display: grid; grid-template-columns: 42px 1fr; align-content: center; min-height: 96px; padding: 14px; }
   .service-icon { grid-row: 1 / 3; align-self: center; margin: 0; }
   .projects-section { padding: 75px 0; }
-  .project-layout { grid-template-columns: 1fr; gap: 35px; margin-top: 30px; }
-  .project-copy { padding: 0; }
-  .project-copy h3 { font-size: 27px; }
-  .project-description { font-size: 18px; }
-  .project-actions { margin-top: 26px; }
-  .device-composition { max-width: 520px; margin-inline: auto; height: 230px; aspect-ratio: auto; }
-  .dashboard-header { gap: 5px; font-size: 5px; }
-  .dashboard-brand { font-size: 7px; }
-  .dashboard-sidebar { font-size: 4px; padding-inline: 3px; gap: 12px; }
-  .dashboard-content h4 { font-size: 6px; }
-  .battery-panel { padding: 5px 3px; }
-  .battery-panel > strong { font-size: 4px; }
-  .battery-panel p { margin-top: 6px; font-size: 4px; }
-  .charge-ring { padding: 3px; margin-bottom: 7px; }
-  .charge-ring b { font-size: 10px; }
-  .laptop-screen { padding: 8px 5px; border-radius: 12px 12px 4px 4px; }
-  .phone { height: 185px; width: 22%; bottom: 0; border-radius: 14px; padding: 6px 4px; }
-  .phone .charge-ring { margin-block: 5px; padding: 3px; }
-  .phone .charge-ring b { font-size: 9px; }
-  .phone-top { margin-bottom: 6px; }
-  .phone-metrics { margin-top: 6px; }
-  .phone-state { margin-top: 5px; }
-  .phone-nav { font-size: 8px; }
+  .project-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 30px; }
+  .home-project-figure figcaption { padding: 12px 16px; }
 }
 .news-section .eyebrow,
 .services-section .eyebrow,

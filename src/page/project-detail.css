@@ -6,20 +6,31 @@
 .project-detail-heading h1 { font-size: 34px; line-height: 1.3; letter-spacing: -1px; margin-top: 12px; }
 .detail-subtitle { font-size: 16px; color: #666; margin-top: 4px; }
 .detail-summary { font-size: 18px; font-weight: 700; color: #666; line-height: 1.6; margin-top: 22px; word-break: keep-all; }
-.project-detail-content { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 28px; align-items: start; margin-top: 28px; }
-.project-detail-description { padding-top: 50px; font-size: 15px; line-height: 1.5; word-break: keep-all; }
-.project-detail-description p + p { margin-top: 44px; }
+.project-detail-content { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); gap: clamp(28px, 3.5vw, 56px); align-items: start; margin-top: 32px; }
+.project-detail-description { font-size: 16px; line-height: 1.7; word-break: keep-all; overflow-wrap: anywhere; }
+.project-detail-description p + p, .project-detail-description section { margin-top: 24px; }
+.project-detail-description h2 { margin: 0 0 8px; font-size: 18px; letter-spacing: -.025em; }
+.project-detail-description ul { margin: 0; padding-left: 1.25em; }
+.project-detail-description li + li { margin-top: 5px; }
+.project-detail-description li::marker { color: #008044; }
+.project-facts { margin: 0; }
+.project-facts > div { display: grid; grid-template-columns: 5em minmax(0, 1fr); gap: 12px; padding-block: 4px; }
+.project-facts dt { color: #5d6962; }
+.project-facts dd { margin: 0; font-weight: 500; }
+.project-specifications > div { grid-template-columns: 6em minmax(0, 1fr); border-bottom: 1px solid #d7dfda; padding-block: 7px; }
 .project-slideshow { margin: 0; min-width: 0; background: #f0f5f2; padding: 18px 18px 10px; }
 .detail-slide-image { aspect-ratio: 2.04; position: relative; overflow: hidden; background: #e1e9e4; }
-.detail-slide-image img { width: 100%; height: 100%; object-fit: cover; }
-.detail-slide-image img[hidden] { display: none; }
+.detail-slide-image img { width: 100%; height: 100%; object-fit: contain; }
+.image-viewer-stage { position: relative; }
+.slide-preview-note { position: absolute; bottom: 9px; left: 9px; padding: 4px 8px; border-radius: 4px; color: #fff; background: #13261be8; font-size: 12px; font-weight: 500; }
+.project-slide-placeholder { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; width: 100%; height: 100%; padding: 16px; color: #d4e3da; background: radial-gradient(ellipse at bottom right, #244b39, transparent 75%), #1c2823; text-align: center; }
+.project-slide-placeholder strong { color: #fff; font-size: clamp(16px, 1.5vw, 24px); overflow-wrap: anywhere; }
+.project-slide-placeholder > span { font-size: 13px; }
 .detail-slide-enlarge { display: block; width: 100%; height: 100%; border: 0; padding: 0; background: transparent; cursor: zoom-in; }
 .detail-slide-enlarge:focus-visible { outline-offset: -4px; }
-.detail-slide-enlarge:disabled { cursor: default; }
-.slide-image-error { position: absolute; inset: 0; padding: 24px; font-size: 14px; color: #555; pointer-events: none; }
 .slide-progress { height: 2px; background: #d3d3d3; overflow: hidden; }
 .slide-progress-fill { height: 100%; width: 100%; background: #008044; transform-origin: left center; }
-.detail-slide-caption { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; font-size: 14px; line-height: 1.5; }
+.detail-slide-caption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin-top: 10px; font-size: 14px; line-height: 1.5; }
 .detail-slide-title { color: #008044; font-weight: 500; }
 .detail-slide-controls { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
 .detail-slide-buttons { display: flex; align-items: center; gap: 2px; }
@@ -39,8 +50,6 @@
 .image-viewer-controls { display: flex; align-items: center; justify-content: center; gap: 22px; margin-top: 14px; font-size: 14px; font-variant-numeric: tabular-nums; }
 @media (max-width: 900px) {
   .project-detail-content { grid-template-columns: minmax(0, 1fr); gap: 30px; }
-  .project-detail-description { padding-top: 0; }
-  .project-detail-description p + p { margin-top: 20px; }
 }
 @media (max-width: 640px) {
   .project-detail-page { padding: 45px 0 60px; }

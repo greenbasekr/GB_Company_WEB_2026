@@ -4,7 +4,7 @@ const revealTargets = [
   '.hero-content > *', '.news-intro', '.news-board',
   '.services-section .eyebrow', '.services-section h2',
   '.service-photo-card', '.service-small-card',
-  '.projects-section .eyebrow', '.projects-section h2', '.project-copy', '.device-composition',
+  '.projects-section .eyebrow', '.projects-section h2', '.project-copy', '.home-project-figure',
   '.service-introduction', '.service-explanation-layout', '.service-process li', '.service-detail-layout',
   '.project-list-section .eyebrow', '.project-list-section h2', '.project-gallery-card',
   '.project-detail-heading', '.project-detail-description', '.project-slideshow',
@@ -20,7 +20,7 @@ function framesFor(element) {
     const fromRight = element.parentElement.matches(':nth-child(even)')
     return [{ opacity: 0, translate: `${fromRight ? 60 : -60}px 0` }, { opacity: 1, translate: '0 0' }]
   }
-  if (element.matches('.service-photo-card, .project-gallery-card, .device-composition, .project-slideshow')) {
+  if (element.matches('.service-photo-card, .project-gallery-card, .home-project-figure, .project-slideshow')) {
     return [{ opacity: 0, scale: '.94' }, { opacity: 1, scale: '1' }]
   }
   if (element.matches('.news-board, .news-table, .company-credentials-list, .company-organization-content, .company-contact-locations')) {
@@ -56,6 +56,10 @@ export default function usePageMotion() {
         const visible = entries.filter(entry => entry.isIntersecting)
         visible.forEach((entry, index) => {
           observer.unobserve(entry.target)
+          if (entry.target.matches('.project-copy')) {
+            entry.target.classList.add('is-visible')
+            return
+          }
           const animation = entry.target.animate(
             framesFor(entry.target),
             { duration: entry.target.matches('.company-technology-row > img') ? 900 : 700, delay: Math.min(index * 65, 260), easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'backwards' },
